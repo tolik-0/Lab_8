@@ -1,0 +1,40 @@
+﻿<div class="app">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="muted">Простий todo на Angular: додавання, фільтр, видалення.</p>
+  </header>
+
+  <section class="controls">
+    <input
+      type="text"
+      placeholder="Нове завдання"
+      [(ngModel)]="newTask"
+      (keyup.enter)="addTask()"
+    />
+    <button (click)="addTask()">Додати</button>
+  </section>
+
+  <section class="filters">
+    <button [class.active]="filter==='all'" (click)="setFilter('all')">Усі</button>
+    <button [class.active]="filter==='active'" (click)="setFilter('active')">Активні</button>
+    <button [class.active]="filter==='completed'" (click)="setFilter('completed')">Виконані</button>
+    <span class="muted">Невирішених: {{ pendingCount() }}</span>
+  </section>
+
+  <ul class="list" *ngIf="visibleTasks().length; else empty">
+    <li *ngFor="let task of visibleTasks()" [class.done]="task.done">
+      <label>
+        <input type="checkbox" [checked]="task.done" (change)="toggle(task)" />
+        <span>{{ task.title }}</span>
+      </label>
+      <button class="danger" (click)="remove(task)">×</button>
+    </li>
+  </ul>
+  <ng-template #empty>
+    <p class="muted">Немає завдань для відображення.</p>
+  </ng-template>
+
+  <footer class="footer">
+    <button class="warning" (click)="clearCompleted()">Очистити виконані</button>
+  </footer>
+</div>
